@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI 智能卡片生成器</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="price">
+                <span class="tab-icon">📈</span>
+                <span class="tab-text">金价/股价</span>
+            </button>
+            <button class="tab-btn" data-tab="travel">
+                <span class="tab-icon">✈️</span>
+                <span class="tab-text">游玩攻略</span>
+            </button>
+        </nav>
+
+        <!-- Tab Contents -->
+        <div class="tab-contents">
+            <!-- Tab 1: Price Display -->
+            <div class="tab-content active" id="price-tab">
+                <div class="input-section">
+                    <div class="input-wrapper">
+                        <input type="text" id="price-query" placeholder="输入查询内容，如：今日黄金价格走势..." />
+                        <button id="generate-btn" class="generate-btn">
+                            <span class="btn-icon">✨</span>
+                            <span>生成</span>
+                        </button>
+                    </div>
+                    <div class="quick-tags">
+                        <span class="tag" data-query="今日黄金价格走势分析">黄金走势</span>
+                        <span class="tag" data-query="今日白银价格走势分析">白银走势</span>
+                        <span class="tag" data-query="今日A股大盘走势分析">A股大盘</span>
+                        <span class="tag" data-query="今日美股纳斯达克走势分析">纳斯达克</span>
+                    </div>
+                </div>
+
+                <!-- Phone Frame -->
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div id="card-container" class="card-container">
+                            <!-- Loading State -->
+                            <div id="loading-state" class="loading-state hidden">
+                                <div class="loading-spinner"></div>
+                                <p>AI 正在生成内容...</p>
+                            </div>
+
+                            <!-- Default State -->
+                            <div id="default-state" class="default-state">
+                                <div class="default-icon">📊</div>
+                                <h3>输入查询内容</h3>
+                                <p>AI 将为您生成精美的价格走势卡片</p>
+                            </div>
+
+                            <!-- Generated Card -->
+                            <div id="price-card" class="price-card hidden">
+                                <div class="card-header">
+                                    <div class="card-badge" id="card-badge">实时数据</div>
+                                    <h2 class="card-title" id="card-title">今日金价走势图</h2>
+                                    <p class="card-subtitle" id="card-subtitle">2024年1月14日</p>
+                                </div>
+                                
+                                <div class="card-chart">
+                                    <canvas id="price-chart"></canvas>
+                                </div>
+
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">当前价格</span>
+                                        <span class="stat-value" id="current-price">--</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">涨跌幅</span>
+                                        <span class="stat-value stat-change" id="price-change">--</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">最高</span>
+                                        <span class="stat-value" id="price-high">--</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">最低</span>
+                                        <span class="stat-value" id="price-low">--</span>
+                                    </div>
+                                </div>
+
+                                <div class="card-analysis">
+                                    <h3 class="analysis-title">📝 走势分析</h3>
+                                    <p class="analysis-text" id="analysis-text">
+                                        AI 分析内容将在这里显示...
+                                    </p>
+                                </div>
+
+                                <div class="card-footer">
+                                    <span class="footer-text">由 Gemini AI 生成</span>
+                                    <span class="footer-time" id="generate-time">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Travel Guide -->
+            <div class="tab-content" id="travel-tab">
+                <div class="coming-soon">
+                    <div class="coming-soon-icon">🚧</div>
+                    <h2>游玩攻略</h2>
+                    <p>此功能即将上线，敬请期待...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
